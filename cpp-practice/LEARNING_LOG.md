@@ -21,7 +21,24 @@ Own notes: [../myNote/note1.cpp](../myNote/note1.cpp) (notes, not a compilable f
 - `a*2;` changes nothing; it should be `a *= 2;`
 - Using `unordered_map` needs `#include <unordered_map>`
 
+## Day 1 done: all 6 functions, 53 checks pass
+
+`binarySearch`, `firstOccurrence`, `twoSum`, `moveZeros`, `isPalindrome`, `reverseWords` in [day1.cpp](day1.cpp)
+
+### Bugs I hit
+- `vector.size()`: used the type name, not the variable
+- `right = mid` with `while (left <= right)` loops forever; leave 2 elements, then check them
+- Empty vector: `a[left]` crashes, so guard with `a.empty()`. A `vector` can't be null, a pointer can
+- `map.count[x]`: `count` is a function, so `count(x)`. `m[x]` inserts the key if it is missing
+- Two pointers: check which pointer moves in **every** branch (`moveZeros`, `isPalindrome`)
+- Skipping symbols needs a `while` (with `left < right`), not an `if`
+
+### Also learned
+- `check.h` tests, headers, `#pragma once`, macros, templates
+- `unordered_map` (hash) vs `map` (red-black tree, sorted)
+- `private:` is a section; a helper that edits a string needs `string&`
+
 ### Next
-1. `review/01_binary_search.cpp`, starting with 14, Classic Binary Search (the `*` problems first)
-2. Then `02_arrays_two_pointers` and `03_strings`
-3. Plan and counts: [README.md](README.md)
+1. Add `#include <cctype>` and `#include <utility>` to `day1.cpp`
+2. Day 2: [day2.cpp](day2.cpp), linked lists. Write a function, uncomment its test in `tests/day2_test.cpp`, run `.\runtest.bat day2`
+3. Plan: [README.md](README.md)
