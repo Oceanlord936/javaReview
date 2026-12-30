@@ -4,10 +4,10 @@
 // ---------- helpers ----------
 
 // {1, 2, 3} -> the list 1 -> 2 -> 3
-ListNode* build(const vector<int>& v)
+ListNode *build(const vector<int> &v)
 {
     ListNode dummy(0);
-    ListNode* tail = &dummy;
+    ListNode *tail = &dummy;
     for (int x : v)
     {
         tail->next = new ListNode(x);
@@ -18,7 +18,7 @@ ListNode* build(const vector<int>& v)
 
 // The list back to a vector, so CHECK_EQ can compare and print it.
 // Stops after 100 nodes in case the list has become a loop by accident.
-vector<int> values(ListNode* head)
+vector<int> values(ListNode *head)
 {
     vector<int> v;
     while (head != nullptr && v.size() < 100)
@@ -29,18 +29,18 @@ vector<int> values(ListNode* head)
     return v;
 }
 
-void freeList(ListNode* head)
+void freeList(ListNode *head)
 {
     while (head != nullptr)
     {
-        ListNode* next = head->next; // save it before the node is gone
+        ListNode *next = head->next; // save it before the node is gone
         delete head;
         head = next;
     }
 }
 
 // Reads the values, then frees the list.
-vector<int> take(ListNode* head)
+vector<int> take(ListNode *head)
 {
     vector<int> v = values(head);
     freeList(head);
@@ -59,11 +59,11 @@ void testReverseList()
 }
 
 // Value of the middle node, or -1 if there is none.
-int middleValue(const vector<int>& v)
+int middleValue(const vector<int> &v)
 {
     Solution s;
-    ListNode* head = build(v);
-    ListNode* mid = s.middleNode(head);
+    ListNode *head = build(v);
+    ListNode *mid = s.middleNode(head);
     int result = mid == nullptr ? -1 : mid->val;
     freeList(head);
     return result;
@@ -84,24 +84,27 @@ void testMiddleNode() // even length: the FIRST of the two middles
 bool cycleResult(int n, int back)
 {
     Solution s;
-    vector<ListNode*> nodes;
+    vector<ListNode *> nodes;
     for (int i = 0; i < n; i++)
     {
         nodes.push_back(new ListNode(i + 1));
-        if (i > 0) nodes[i - 1]->next = nodes[i];
+        if (i > 0)
+            nodes[i - 1]->next = nodes[i];
     }
-    if (back >= 0) nodes[n - 1]->next = nodes[back];
+    if (back >= 0)
+        nodes[n - 1]->next = nodes[back];
     bool result = s.hasCycle(n == 0 ? nullptr : nodes[0]);
-    for (ListNode* node : nodes) delete node;
+    for (ListNode *node : nodes)
+        delete node;
     return result;
 }
 
 void testHasCycle()
 {
-    CHECK_EQ(cycleResult(3, 1), true);  // back to the middle
-    CHECK_EQ(cycleResult(4, 0), true);  // back to the head
-    CHECK_EQ(cycleResult(3, 2), true);  // last node points to itself
-    CHECK_EQ(cycleResult(1, 0), true);  // one node pointing to itself
+    CHECK_EQ(cycleResult(3, 1), true); // back to the middle
+    CHECK_EQ(cycleResult(4, 0), true); // back to the head
+    CHECK_EQ(cycleResult(3, 2), true); // last node points to itself
+    CHECK_EQ(cycleResult(1, 0), true); // one node pointing to itself
     CHECK_EQ(cycleResult(3, -1), false);
     CHECK_EQ(cycleResult(4, -1), false);
     CHECK_EQ(cycleResult(1, -1), false); // one node
@@ -179,12 +182,12 @@ void testMyLinkedList()
 // Remove the // in front of a test once you have written that function.
 int main()
 {
-    // testReverseList();
-    // testMiddleNode();
-    // testHasCycle();
-    // testMergeTwoLists();
-    // testRemoveElements();
-    // testInsertSorted();
-    // testMyLinkedList();
+    testReverseList();
+    testMiddleNode();
+    testHasCycle();
+    testMergeTwoLists();
+    testRemoveElements();
+    testInsertSorted();
+    testMyLinkedList();
     return report();
 }
