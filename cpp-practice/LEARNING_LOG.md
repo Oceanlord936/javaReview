@@ -71,3 +71,29 @@ Own notes: [../myNote/note1.cpp](../myNote/note1.cpp) (notes, not a compilable f
 1. Rewrite `removeElements` from an empty function, with a stack dummy
 2. Rest of Day 2: the `*` problems in [05_stack_queue_deque.cpp](review/05_stack_queue_deque.cpp) and [06_sorting.cpp](review/06_sorting.cpp)
 3. Then Day 3: [README.md](README.md)
+
+## Before Day 3 (2026-12-30): in progress
+
+Done: `removeElements` again in [warmup.cpp](warmup.cpp) (6 checks), `sortStack` and `nextGreaterElement` in [05_stack_queue_deque.cpp](review/05_stack_queue_deque.cpp) (10 checks)
+
+### Learned
+- `stack`: `push`, `top`, `pop`, `empty`. `pop()` returns nothing, so read `top()` first
+- `top()` or `pop()` on an empty stack is undefined behaviour, there is no `null`: check `empty()` first
+- `deque`: `push_front` / `push_back`, `front` / `back`, `pop_front` / `pop_back`
+- `stack<int>& s` is a reference, not an address: use `.`, no copy
+- `INT_MAX`, `INT_MIN` need `<climits>`
+- `unordered_map`: `m[k] = v`, `m.count(k)`; loop with `for (auto& [key, value] : m)`
+- Mono stack (next greater): while the top is smaller than the new number, save the answer and pop; then always push. Left at the end = -1
+- The one under it on the stack is the previous greater (left); the one that pops it is the next greater (right)
+
+### Bugs I hit
+- `int cur = s1.pop();` does not compile
+- `while (s2.top() >= curMin)` without `!s2.empty()`: the loop itself empties the stack
+- `curMin` and `count` must be reset in every round
+- `expected ';' before '}'`: the missing `;` is on the last code line above
+- A test turned on for a function I had not written yet
+
+### Next
+1. [05_stack_queue_deque.cpp](review/05_stack_queue_deque.cpp) in file order: `maxWindows` (hint: value or index in the deque?), `largestRectangle`, `TwoStackQueue`, `QueueStack`, `MinStack`, `MyCircularQueue`, `ThreeStackDeque`. Tests are ready in `tests/`
+2. `quickSort` in [06_sorting.cpp](review/06_sorting.cpp)
+3. Then Day 3: [day3.cpp](day3.cpp)
