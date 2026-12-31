@@ -97,3 +97,30 @@ Done: `removeElements` again in [warmup.cpp](warmup.cpp) (6 checks), `sortStack`
 1. [05_stack_queue_deque.cpp](review/05_stack_queue_deque.cpp) in file order: `maxWindows` (hint: value or index in the deque?), `largestRectangle`, `TwoStackQueue`, `QueueStack`, `MinStack`, `MyCircularQueue`, `ThreeStackDeque`. Tests are ready in `tests/`
 2. `quickSort` in [06_sorting.cpp](review/06_sorting.cpp)
 3. Then Day 3: [day3.cpp](day3.cpp)
+
+## Before Day 3, part 2 (2026-12-31): in progress
+
+Done: `maxWindows` and `largestRectangle` in [05_stack_queue_deque.cpp](review/05_stack_queue_deque.cpp) (22 checks). All the `Solution` functions in that file are finished
+
+### Learned
+- Mono stack / deque shape: fix the rule in a `while`, do the work at each pop, always push
+- `maxWindows`: the deque holds indices, descending, max at the front. 4 steps: drop the front if too old, pop smaller ones at the back, push, record if the window is full (`right - k + 1 >= 0`)
+- The deque's size is not the window's size
+- `largestRectangle`: ascending stack of indices. The bar that breaks the rule is the right wall, the one under the popped bar is the left wall
+- `width = right wall - left wall - 1`; no left wall means -1
+- A fake bar of height 0 at the end pops everything that is left
+- `max(a, b)` needs `<algorithm>`, and both values must have the same type
+
+### Bugs I hit
+- Comparing an index with a value: `stack.top() >= height` should be `a[stack.top()] >= height`
+- `right++` missing in a `while`: infinite loop
+- `front()` on an empty deque in the first round
+- `deque.front` without `()`
+- Reading `a[i]` when `i == a.size()`: heap-buffer-overflow
+- `if` instead of `while`: one low bar can pop many
+- `deque<int> deque`: the variable hides the type, use another name
+
+### Next
+1. The classes in [05_stack_queue_deque.cpp](review/05_stack_queue_deque.cpp): `TwoStackQueue`*, `QueueStack`, `MinStack`*, `MyCircularQueue`, `ThreeStackDeque`. Tests are ready
+2. `quickSort`* in [06_sorting.cpp](review/06_sorting.cpp)
+3. Then Day 3: [day3.cpp](day3.cpp)

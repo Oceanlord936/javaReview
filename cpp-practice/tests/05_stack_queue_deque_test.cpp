@@ -178,8 +178,8 @@ int main() // same order as the .cpp file
 {
     testSortStack();
     testNextGreater();
-    // testMaxWindows();
-    // testLargestRectangle();
+    testMaxWindows();
+    testLargestRectangle();
     // testTwoStackQueue();
     // testQueueStack();
     // testMinStack();
