@@ -124,3 +124,31 @@ Done: `maxWindows` and `largestRectangle` in [05_stack_queue_deque.cpp](review/0
 1. The classes in [05_stack_queue_deque.cpp](review/05_stack_queue_deque.cpp): `TwoStackQueue`*, `QueueStack`, `MinStack`*, `MyCircularQueue`, `ThreeStackDeque`. Tests are ready
 2. `quickSort`* in [06_sorting.cpp](review/06_sorting.cpp)
 3. Then Day 3: [day3.cpp](day3.cpp)
+
+## Day 3, part 1 (2026-12-31): in progress
+
+Done: `isValid`, `findKthLargest`, `topKFrequent` in [day3.cpp](day3.cpp) (17 checks)
+
+### Learned
+- `priority_queue<int>` is a **max**-heap, the opposite of Java. Min-heap: `priority_queue<int, vector<int>, greater<int>>`
+- The 3 types: what it stores, where it keeps the data, the comparator's type. The 2nd cannot be skipped if the 3rd is given
+- Lambda: `[](int a, int b) { return a < b; }`. `[&]` lets it use outside variables. In a heap: `decltype(cmp)` in `< >` and `cmp` in `( )`
+- A comparator returns a `bool`: the case that is `-1` in Java is `true`. Never use `<=`
+- `sort`: `true` = a comes first. Heap: `true` = a has less priority, so it leaves later. `<` = largest on top, `>` = smallest on top
+- Two rules: `if (a.x != b.x) return ...;` then the second rule
+- Map entry is a `pair`: `.first` is the key, `.second` the value
+- Count with `m[key]++`, a missing key starts at 0
+- `const string& w`: `&` = the original, no copy; `const` = cannot be changed
+- `min(a, b)` and `max(a, b)` need the same type: `(int)v.size()`
+
+### Bugs I hit
+- `isValid`: `top()` on an empty stack, and `return true` instead of `return stack.empty()`
+- One extra `(` gave many errors in library files: look for the first error that names my own file
+- Comparator the wrong way round for a min-heap: no error, only wrong answers
+- Empty comparator `{}` does not mean "default"
+- `vector` has `push_back`, not `push`; `pop()` returns nothing, so read `top()` first
+
+### Next
+1. [day3.cpp](day3.cpp): `levelOrder`, `maxDepth`, `subsets`, `numIslands`. Tests are ready in `tests/day3_test.cpp`
+2. Left from Day 2: `TwoStackQueue`*, `QueueStack`, `MinStack`*, `MyCircularQueue`, `ThreeStackDeque` in [05_stack_queue_deque.cpp](review/05_stack_queue_deque.cpp), and `quickSort`* in [06_sorting.cpp](review/06_sorting.cpp)
+3. Graphs: [day3_graphs.cpp](day3_graphs.cpp)
