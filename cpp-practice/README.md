@@ -1,5 +1,7 @@
 # C++ in 4 days (for a Java programmer)
 
+Where I am now and what is next: [HANDOFF_CPP.md](HANDOFF_CPP.md).
+
 1. Read the cheat sheet section for the day ([CHEATSHEET.md](CHEATSHEET.md), about 30 min).
 2. Re-solve problems you already know from Java, in `review/`. Start with the ones marked `*`.
 3. Run them on the practice site. Stuck on the algorithm? Each problem says where your Java solution is.

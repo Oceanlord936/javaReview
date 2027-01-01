@@ -131,9 +131,9 @@ int main() // same order as day3.cpp
     testIsValid();
     testFindKthLargest();
     testTopKFrequent();
-    // testLevelOrder();
-    // testMaxDepth();
-    // testSubsets();
-    // testNumIslands();
+    testLevelOrder();
+    testMaxDepth();
+    testSubsets();
+    testNumIslands();
     return report();
 }

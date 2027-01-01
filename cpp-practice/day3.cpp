@@ -155,7 +155,39 @@ public:
     // Example: root 5, with children 3 and 8. 3 has a left child 1, 8 has a right child 9.
     //          -> {{5}, {3, 8}, {1, 9}}
     // C++: queue<TreeNode*>
+	
+	// idea : use BFS 
+	//with queue . as for each layer , use loop by queue size 
     vector<vector<int>> levelOrder(TreeNode* root) {
+		
+		vector<vector<int>> result; 
+		
+		if (root == nullptr) return result;      // guard 
+		
+		queue<TreeNode*> queue;  // save the addresses of the nodes , not the whole node 
+		
+		// start from root 
+		queue.push(root); 
+		
+		while(!queue.empty()){
+			vector<int> curLayer; 
+
+			int size = queue.size();
+			for(int i = 0 ; i < size ; i ++ ){
+				TreeNode* cur = queue.front() ;  // for queue , use front 
+				queue.pop();
+				// push into cur layer , expend children if not null 
+				curLayer.push_back(cur->val); 
+				if(cur->left != nullptr){
+					queue.push(cur->left); 
+				}
+				if(cur->right != nullptr){
+					queue.push(cur->right); 
+				}
+			}
+			result.push_back(curLayer); 
+		}
+		return result; 
     }
 
     // Maximum Depth
@@ -163,7 +195,20 @@ public:
     // Rules: empty tree -> 0.
     // Example: the tree above -> 3
     //          a single node -> 1
+	
+	// idea :
+   //  just from ROOT to LEAF 
+   //use post order idea , handle recurion of left right , get the result , then the cur Node pass up 
+   
     int maxDepth(TreeNode* root) {
+		//base 
+		if(root == nullptr) return 0  ; 
+		
+		int leftDep = maxDepth(root->left); 
+		int rightDep = maxDepth(root->right); 
+		
+		return max(leftDep , rightDep) +1 ; // + 1 cur root
+		
     }
 
     // All Subsets
@@ -171,8 +216,40 @@ public:
     // Rules: the numbers are all different. Include the empty subset. Any order. 2^n results.
     // Example: {1, 2} -> {{}, {1}, {2}, {1, 2}}
     // C++: pass the current path by reference; push_back(path) stores a copy
+	
+	// Idea: 
+	// to find all subSet -> as subset , order does not matter 
+	// use DFS 
+	// use an index to sacen the ele in the array 
+	// for each element , it either include or not include in the subet 
+	// after include , need to "backtrack" to try the not inlcude cases
     vector<vector<int>> subsets(const vector<int>& a) {
+		vector<vector<int>> result;
+        vector<int> curCombo;
+
+		subSetHelper(a, 0, curCombo, result);
+		 return result;
     }
+	
+	private:
+	// want to pass the combo , result 
+	void  subSetHelper(const vector <int>& a , int index , vector<int> &curCombo , vector<vector<int>> &result ){
+		//base:
+		// reach end , add combo to the result . stop 
+		if(index == (int)a.size()){
+			result.push_back(curCombo); 
+			return ;
+		}
+		
+		// include case 
+		curCombo.push_back(a[index]); 
+		//recursion to include cases; 
+		subSetHelper(a , index+1 , curCombo , result ); 
+		// backtrack 
+		curCombo.pop_back() ; 
+		// the skip case , not include , recursion next 
+		subSetHelper(a , index+1 , curCombo , result ); 
+	}
 
     // Number Of Islands
     // '1' is land and '0' is water. Count the groups of connected land.
@@ -182,6 +259,64 @@ public:
     //          1 0 0   -> 2
     //          0 0 1
     // C++: the cells are chars, so compare with '1', not 1
+	
+	
+	// idea :
+	// use BFS , with multi source . use all the cell as the start 
+	// but only for the not yet marked visited 
+	
+	// to check visited , use a vector matrix 
+public:
     int numIslands(vector<vector<char>>& grid) {
+		//guard
+		if (grid.empty()) return 0;  
+		
+		// vector constructor , with how mnayand what value 
+		// as it is a nested 2d vector -> still follow the vector(how may  , what inside ) rule 
+		
+		vector<vector<bool>> visited(grid.size() ,  vector<bool>(grid[0].size(), false)); 
+		int count = 0 ; 
+		for(int i = 0; i  < (int)grid.size(); i++){
+			for(int j = 0 ; j <(int)grid[0].size(); j++){
+				
+				// only start on land , the 1 is land 
+				if(!visited[i][j] && grid[i][j] == '1' ){
+					bfsHelper(i , j , visited , grid); 
+					count++; 
+				}
+			}
+		}
+		return count; 
     }
+	
+private :
+// use cur index as start 
+// mark visted on push is faster 
+ void bfsHelper(int i , int j , vector<vector<bool>> &visited , vector<vector<char>>& grid)	{
+	 vector<vector<int>> dirs = {{0 , 1} , {1 , 0} , {-1 , 0} , {0 , -1}};
+	 queue<vector<int>>queue ; 
+	 queue.push({i , j }); 
+	 visited[i][j] = true; 
+	 while(!queue.empty()){
+		 // cur 
+		 vector<int> cur = queue.front();
+		 queue.pop(); 
+		
+		 // expend 4 dir 
+		 for(vector<int> dir : dirs){
+			 int newR = cur[0] + dir[0]; 
+			 int newC = cur[1] + dir[1]; 
+			 // need to in bould , need to be on land , need ot not visited 
+			 if(newR >=0 && newR < (int)grid.size() && newC >= 0 && newC < (int)grid[0].size() &&
+			     grid[newR][newC] == '1' &&  
+				 !visited[newR][newC]) {
+				 // is inbound and not yet visted ;
+				 
+				 queue.push({newR , newC}); 
+				 visited[newR][newC] = true;
+			 }
+		 }
+	 }
+ }
+
 };

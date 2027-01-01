@@ -152,3 +152,31 @@ Done: `isValid`, `findKthLargest`, `topKFrequent` in [day3.cpp](day3.cpp) (17 ch
 1. [day3.cpp](day3.cpp): `levelOrder`, `maxDepth`, `subsets`, `numIslands`. Tests are ready in `tests/day3_test.cpp`
 2. Left from Day 2: `TwoStackQueue`*, `QueueStack`, `MinStack`*, `MyCircularQueue`, `ThreeStackDeque` in [05_stack_queue_deque.cpp](review/05_stack_queue_deque.cpp), and `quickSort`* in [06_sorting.cpp](review/06_sorting.cpp)
 3. Graphs: [day3_graphs.cpp](day3_graphs.cpp)
+
+## Day 3, part 2 (2027-01-01): all of day3.cpp, 34 checks pass
+
+Done: `levelOrder`, `maxDepth`, `subsets`, `numIslands` in [day3.cpp](day3.cpp)
+
+### Learned
+- `queue<TreeNode*>`: `push` adds at the back, `front()` reads the oldest (not `top()`), `pop()` removes it and returns nothing. Store pointers, not whole nodes
+- BFS by level: save `queue.size()` before the inner loop, because the size changes while I push children
+- Recursion works the same as in Java. What is new is `&`: it decides if all the calls share one variable or each gets a copy
+- `subsets`: `result` and `curCombo` are passed by `&` (shared, so `curCombo` needs push, recurse, pop). `index` is passed by value
+- `result.push_back(curCombo)` stores a copy, so no `new ArrayList<>(cur)` as in Java
+- 2D vector: `vector<vector<bool>> visited(rows, vector<bool>(cols, false))` means "how many, and what value"
+- `&` goes in the parameter. The call uses the plain name: `bfs(grid, visited)`. Writing `&visited` in the call passes a pointer
+- `grid.size()` = rows, `grid[0].size()` = columns
+- Grid BFS: a neighbour must be inside the grid, be land, and be unvisited. Check the bounds first
+- Mark a cell when it is **pushed**. Marking it when it is polled lets the same cell enter the queue many times
+
+### Bugs I hit
+- `levelOrder`: no check for an empty tree, so it read `nullptr->left`
+- Passing `{}` to a `vector<int>&` parameter: a non-const `&` needs a real variable, so create it first
+- `private:` applies to everything below it, so it also hid the next function
+- `visited` created with no size, then `visited[r][c]`: out of bounds
+- `visited` passed by value: the helper marked a copy, and the caller never saw it
+- BFS started on every unvisited cell, without checking that it was land
+- Used the number of rows as the column limit: only fails when the grid is not square
+
+### Next
+See [HANDOFF_CPP.md](HANDOFF_CPP.md)
